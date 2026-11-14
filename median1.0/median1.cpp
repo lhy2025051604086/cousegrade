@@ -1,46 +1,72 @@
-#include <format>
 #include <iostream>
-#include <print>
-#include <string>
+#include <fstream>
+#include <sstream>
 #include <vector>
+#include <string>
 #include <algorithm>
-using std::cin;
-using std::string;
-using std::println;
-using std::vector;
+#include <print>
 
-double grade(double mid, double final, double hw)
-{ return mid * 0.2 + final * 0.4 + hw * 0.4; }
-double median(std::vector<double> vec)
-{
-    std::sort(vec.begin(), vec.end());
-    size_t mid = vec.size() / 2;
-    if (vec.size() % 2 == 0) {
-        return (vec[mid - 1] + vec[mid]) / 2.0;
-    } else {
-        return vec[mid];
-    }
+using namespace std;
+
+
+double grade(double midterm, double final_exam, double hw_median) {
+    return midterm * 0.2 + final_exam * 0.4 + hw_median * 0.4;
 }
-int main()
-{
-    println("This program calculate one student's grade.");
-    string name;
-    double mid = 0.0;
-    double final = 0.0;
-    println("Enter the student's name , midterm and final scores");
-    cin >> name >> mid >> final;
 
-    println("Enter all homework,one per line,ending with Ctrl+D");
-    vector<double> homework;
-    double x;
-    while (cin >> x) {
-        homework.push_back(x);
+
+double median(vector<double> vec) {
+    if (vec.empty()) return 0.0;
+
+
+    std::ranges::sort(vec);
+
+    auto size = vec.size();
+    auto mid = size / 2;
+
+
+    return (size % 2 == 0) ? (vec[mid - 1] + vec[mid]) / 2.0 : vec[mid];
+}
+
+int main() {
+
+    ifstream infile("students.txt");
+    if (!infile) {
+        cerr << "无法打开文件 students.txt，请检查文件是否存在！" << endl;
+        return 1;
     }
-    println("{},midterm:{},final scores{}.homework:{},total:{}",
-            name,
-            mid,
-            final,
-            median(homework),
-            grade(mid, final, median(homework)));
+
+    println("This program calculates students' grades from file.\n");
+
+    string line;
+
+    while (getline(infile, line)) {
+        if (line.empty()) continue;
+
+        stringstream ss(line);
+        string name;
+        double midterm = 0.0;
+        double final_exam = 0.0;
+        vector<double> homework;
+        double h = 0.0;
+
+
+        ss >> name >> midterm >> final_exam;
+        while (ss >> h) {
+            homework.push_back(h);
+        }
+
+        if (homework.empty()) {
+            println("Warning: Student {} has no homework grades. Skipped.", name);
+            continue;
+        }
+
+        double hw_median = median(homework);
+        double total = grade(midterm, final_exam, hw_median);
+
+        println("{:<10} midterm:{:<5} final:{:<5} homework_median:{:<5.1f} total:{:.2f}",
+                name, midterm, final_exam, hw_median, total);
+    }
+
+    infile.close();
     return 0;
 }
