@@ -16,7 +16,7 @@ target_compile_features(mediancpp PRIVATE cxx_std_23)
 # C++ Modules support
 target_sources(mediancpp
     PRIVATE
-        main.cpp
+        median1.cpp
     PRIVATE FILE_SET modules TYPE CXX_MODULES BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
 )
