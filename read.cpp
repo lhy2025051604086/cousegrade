@@ -1,42 +1,30 @@
-#include "grade.h"
 #include <fstream>
 #include <sstream>
+#include <string>
+#include <vector>
 #include <print>
 #include <stdexcept>
 
+using std::string;
+using std::vector;
 using std::ifstream;
 using std::istringstream;
-using std::invalid_argument;
-using std::runtime_error;
 
-istream& operator>>(istream& is, Grade& g)
-{
-    std::print("  Reading a student grade... ");
-    if (is) is >> g.name >> g.midterm >> g.final;
-    if(!is.eof()&&is.fail())
-        throw invalid_argument("Incorrect name, midterm and final grade.");
+struct Grade {
+    string name;
+    double midterm;
+    double final;
+    vector<double> homework;
+    double total;
+};
+using CourseGrade = vector<Grade>;
 
-    if (is) {
-        for (double h; is >> h;)
-            g.homework.push_back(h);
+extern std::istream& operator>>(std::istream& is, Grade& g);
 
-        if(!is.eof() && is.fail())
-            throw invalid_argument("Incorrect homework grade.");
-
-        if(is.eof() && g.homework.size() != 0) {
-            is.clear();
-            std::print("Done!  {}\n", g.name);
-        }
-    }
-    if (!is) std::print("Error!\n");
-    return is;
-}
-
-void read(CourseGrade& cg)
-{
-    std::print("Reading all student grades (name midterm final homework) from a file... \n");
+void read(CourseGrade& cg) {
+    std::print("Reading all student grades... \n");
     ifstream ifs("/root/coursegrade/coursegrade.dat");
-    if(!ifs) throw runtime_error("fail to open file");
+    if(!ifs) throw std::runtime_error("fail to open file");
     
     string line;
     istringstream iss;

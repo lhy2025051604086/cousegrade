@@ -15,7 +15,10 @@ target_sources(coursegrade
     PRIVATE
         main.cpp
         read.cpp
-        compute.cpp
+        parse.cpp
+        sort.cpp
+        median.cpp
+        score.cpp
         print.cpp
         coursegrade.dat
    

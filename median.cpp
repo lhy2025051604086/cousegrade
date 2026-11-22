@@ -1,21 +1,12 @@
-#pragma once
-
 #include <vector>
-#include <numeric>
 #include <algorithm>
-#include <concepts>
-#include <ranges>
+#include <numeric>
 #include <stdexcept>
 
-template<typename T>
-concept Numeric = std::integral<T> || std::floating_point<T>;
+using std::vector;
 
-template<std::ranges::forward_range R>
-    requires Numeric<std::ranges::range_value_t<R>>
-double median(R&& data)
-{
-    auto temp = std::ranges::to<std::vector<double>>(data);
-
+double median(const vector<double>& data) {
+    auto temp = data;
     if (temp.empty())
         throw std::domain_error("median of an empty range");
 
