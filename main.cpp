@@ -1,23 +1,8 @@
-#include <vector>
-#include <string>
-#include <print>
-#include <exception>
-
-using std::vector;
-using std::string;
-
-struct Grade {
-    string name;
-    double midterm;
-    double final;
-    vector<double> homework;
-    double total;
-};
-using CourseGrade = vector<Grade>;
-
-extern void read(CourseGrade& cg);
-extern void computeSort(CourseGrade& cg);
-extern void print(CourseGrade& cg);
+import std;
+import cg;
+import cg.input;
+import cg.compute;
+import cg.print;
 
 int main() {
     CourseGrade courseGrade;
@@ -26,9 +11,7 @@ int main() {
         computeSort(courseGrade);
         print(courseGrade);
     } catch (const std::exception& e) {
-        std::print("error: {}\n", e.what());
-    } catch (...) {
-        std::print("Other error!\n");
+        std::println("error: {}", e.what());
     }
     return 0;
 }

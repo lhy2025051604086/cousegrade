@@ -12,15 +12,18 @@ target_compile_features(coursegrade PRIVATE cxx_std_23)
 
 # C++ Modules support
 target_sources(coursegrade
-    PRIVATE
+    PRIVAT
         main.cpp
-        read.cpp
-        parse.cpp
-        sort.cpp
-        median.cpp
-        score.cpp
+        input.cpp
+        compute.cpp
         print.cpp
         coursegrade.dat
+    PRIVATE FILE_SET CXX_MODULES FILES
+        coursegrade.cppm
+        input.cppm
+        compute.cppm
+        print.cppm
+
    
 )
 
